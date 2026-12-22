@@ -54,7 +54,7 @@ const ytClips={
  v2:{id:"mom1TVIF4Os",type:"video",hint:"Welke groep zingt over een nacht in een Nederlandse stad?",start:0}
 };
 function selectedClip(){return ytClips[el("clipSelect").value]}
-function applyClipSelection(){let x=selectedClip();el("clipType").value=x.type;el("clipHint").value=x.hint;el("clipUrl").value="https://www.youtube.com/watch?v="+x.id;el("showStill").textContent=x.start?"Toon stilstaand beeld op 1:11":"Toon stilstaand beeld";el("showStill").disabled=!x.start;}
+function applyClipSelection(){let x=selectedClip();el("clipType").value=x.type;el("clipHint").value=x.hint;el("clipHintTV").textContent=x.hint;el("clipUrl").value="https://www.youtube.com/watch?v="+x.id;el("showStill").textContent=x.start?"Toon stilstaand beeld op 1:11":"Toon stilstaand beeld";el("showStill").disabled=!x.start;}
 el("clipSelect").onchange=applyClipSelection;
 function showYouTubeFrame(autoplay=false){let x=selectedClip();let params="start="+x.start+"&autoplay="+(autoplay?1:0)+"&controls="+(autoplay?1:0)+"&rel=0&playsinline=1&enablejsapi=1";el("mediaStage").innerHTML='<iframe id="raceYouTube" title="YouTube-fragment" src="https://www.youtube-nocookie.com/embed/'+x.id+'?'+params+'" style="width:100%;height:min(56vw,390px);border:0;border-radius:14px" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><div class="timer" id="clipCountdown"></div>';}
 
